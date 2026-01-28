@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IBONIRIUM · Galactic Core · EXP‑01</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      touch-action: none;
+      font-family: 'JetBrains+Mono', monospace;
+      color: #fff;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+    }
+
+    #stars {
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    #galaxy-canvas {
+      z-index: 2;
+      cursor: grab;
+    }
+
+    #galaxy-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* HUD OVERLAY V27 (Minimalist) */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hud-group {
+      font-size: 8px;
+      /* Very small font as requested */
+      line-height: 1.5;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .lab-title {
+      font-weight: 700;
+      font-size: 10px;
+      color: #00ffff;
+      letter-spacing: 3px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .data-item {
+      margin-bottom: 2px;
+    }
+
+    .val {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .label {
+      color: #00ffff;
+      opacity: 0.6;
+      margin-right: 5px;
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .btn-save {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: 0.3s;
+    }
+
+    .btn-save:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 255, 255, 0.05);
+      z-index: 1000;
+      pointer-events: none;
+      animation: scan 10s linear infinite;
+    }
+
+    @keyframes scan {
+      from {
+        top: 0;
+      }
+
+      to {
+        top: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scanline"></div>
+
+  <canvas id="stars"></canvas>
+  <canvas id="galaxy-canvas"></canvas>
+
+  <div id="hud">
+    <!-- Top Left: Bio-System Status -->
+    <div class="hud-group">
+      <div class="lab-title">IBONIRIUM_EXP_01</div>
+      <div class="data-item"><span class="label">PHASE:</span> <span class="val" id="phase-idx">--</span>/26</div>
+      <div class="data-item"><span class="label">DAY:</span> <span class="val" id="day">--</span></div>
+      <div class="data-item"><span class="label">AGE_EXPANSION:</span> <span class="val" id="cycle">--</span>%</div>
+      <div class="data-item"><span class="label">TARGET:</span> <span class="val">13_DEC_2026</span></div>
+    </div>
+
+    <!-- Top Right: Cosmic Metals -->
+    <div class="hud-group" style="text-align: right;">
+      <div class="data-item"><span class="label">SOLAR_SSN:</span> <span class="val" id="ssn">--</span></div>
+      <div class="data-item"><span class="label">SOLAR_SF:</span> <span class="val" id="sf">--</span></div>
+      <div class="data-item"><span class="label">SOLAR_FLUX:</span> <span class="val" id="val-flux">--</span> Jy</div>
+      <div class="data-item"><span class="label">MAG_KP:</span> <span class="val" id="val-kp">--</span></div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="bottom-row">
+      <!-- Bottom Left: Planetary Metrics -->
+      <div class="hud-group">
+        <div class="data-item"><span class="label">AIR_T:</span> <span class="val" id="val-air">--</span>°C</div>
+        <div class="data-item"><span class="label">SOIL_T:</span> <span class="val" id="val-soil">--</span>°C</div>
+        <div class="data-item"><span class="label">HUMIDITY:</span> <span class="val" id="val-hum">--</span>%</div>
+        <div class="data-item"><span class="label">WIND_SPD:</span> <span class="val" id="val-wind">--</span> m/s</div>
+        <div class="data-item"><span class="label">SURFACE_P:</span> <span class="val" id="val-press">--</span> hPa
+        </div>
+      </div>
+
+      <!-- Bottom Right: Controls -->
+      <div class="hud-group" style="text-align: right;">
+        <div class="data-item"><span class="label">STATUS:</span> <span class="val"
+            style="color:#00ff00">LINK_STABLE</span></div>
+        <button class="btn-save" onclick="takeSnapshot()">_INIT_SNAPSHOT</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
