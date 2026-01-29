@@ -57,16 +57,17 @@
       flex-direction: column;
       align-items: flex-start; /* Вирівнювання по лівому краю */
       gap: 10px; /* Між групами трохи простору */
+      max-width: 300px; /* Обмеження ширини для тексту і кнопок */
     }
 
     .hud-group {
       font-size: 8px;
-      /* Very small font as requested */
       line-height: 1.5;
       letter-spacing: 1px;
       text-transform: uppercase;
       opacity: 0.8;
       text-align: left; /* Вирівнювання тексту всередині групи */
+      pointer-events: auto;
     }
 
     .lab-title {
@@ -101,7 +102,8 @@
       width: 100%;
     }
 
-    .btn-save {
+    .btn-save,
+    .btn-lab {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
@@ -111,11 +113,23 @@
       cursor: pointer;
       pointer-events: auto;
       transition: 0.3s;
+      margin-right: 5px;
+      margin-top: 5px;
     }
 
-    .btn-save:hover {
+    .btn-save:hover,
+    .btn-lab:hover {
       background: #fff;
       color: #000;
+    }
+
+    .project-description {
+      margin-top: 10px;
+      font-size: 7px;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: left;
+      pointer-events: auto;
     }
 
     .scanline {
@@ -179,10 +193,25 @@
 
     <!-- Controls -->
     <div class="hud-group">
-      <div class="data-item"><span class="label">STATUS:</span> <span class="val"
-          style="color:#00ff00">LINK_STABLE</span></div>
+      <div class="data-item"><span class="label">STATUS:</span> <span class="val" style="color:#00ff00">LINK_STABLE</span></div>
       <button class="btn-save" onclick="takeSnapshot()">_INIT_SNAPSHOT</button>
     </div>
+
+    <!-- Lab Buttons -->
+    <div class="hud-group">
+      <button class="btn-lab" onclick="window.open('https://lavandaaudit.github.io/february2026/', '_blank')">LAB1</button>
+      <button class="btn-lab" onclick="window.open('https://lavandaaudit.github.io/february2026/', '_blank')">LAB2</button>
+      <button class="btn-lab" onclick="window.open('https://lavandaaudit.github.io/february2026/', '_blank')">LAB3</button>
+    </div>
+
+    <!-- Project Description -->
+    <div class="hud-group project-description">
+      Проект IBONIRIUM EXP‑01 є експериментальною симуляцією космічного ядра галактики, що відображає
+      динаміку зірок, газових хмар та біосистеми планетарного масштабу. HUD забезпечує візуальний контроль
+      фаз, циклів та метрик середовища, а кнопки LAB дозволяють переходити до додаткових лабораторних даних
+      та щоденних оновлень експерименту.
+    </div>
+
   </div>
 
   <script type="module" src="main.js"></script>
